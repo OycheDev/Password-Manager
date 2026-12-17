@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <link rel="stylesheet" href="popup.css" />
+    <title>Sejf</title>
+  </head>
+  <body>
+    <header class="top">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">🔑</span>
+        <div class="brand-text"><b>OycheDev</b><span data-i18n="subtitle">Menadżer haseł</span></div>
+      </div>
+      <div class="top-actions">
+        <a class="icon-btn" href="https://github.com/OycheDev" target="_blank" rel="noopener noreferrer" data-i18n-title="github" title="OycheDev na GitHubie">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 1.5a10.5 10.5 0 0 0-3.32 20.47c.52.1.71-.23.71-.5v-1.76c-2.92.64-3.54-1.4-3.540-1.4-.48-1.22-1.17-1.55-1.17-1.55-.95-.65.08-.64.08-.64 1.06.08 1.61 1.09 1.61 1.09.94 1.6 2.46 1.14 3.06.87.1-.68.37-1.14.67-1.4-2.33-.27-4.78-1.17-4.78-5.18 0-1.15.41-2.08 1.08-2.81-.11-.27-.47-1.34.1-2.79 0 0 .88-.28 2.88 1.07a10 10 0 0 1 5.24 0c2-1.35 2.88-1.07 2.88-1.07.57 1.45.21 2.52.1 2.79.67.73 1.08 1.66 1.08 2.81 0 4.02-2.46 4.9-4.8 5.16.38.33.71.97.71 1.96v2.9c0 .28.19.61.72.5A10.5 10.5 0 0 0 12 1.5Z"/></svg>
+        </a>
+        <button id="lockBtn" class="icon-btn" type="button" data-i18n-title="lockNow" title="Zablokuj teraz" hidden>
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+        </button>
+        <button id="reportBtn" class="icon-btn" type="button" data-i18n-title="reportTitle" title="Raport bezpieczeństwa" hidden>
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg>
+        </button>
+        <button id="settingsBtn" class="icon-btn" type="button" data-i18n-title="settings" title="Ustawienia" hidden>
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+        </button>
+        <button id="themeBtn" class="icon-btn" type="button" data-i18n-title="theme" title="Zmień motyw"></button>
+      </div>
+    </header>
+
+    <div id="app">
+      <div id="saveBanner" class="save-banner" hidden>
+        <div class="save-text"><b id="saveTitle"></b><span id="saveUser"></span></div>
+        <div class="save-btns">
+          <button id="saveNo" class="line-btn" type="button" data-i18n="barNo">Nie teraz</button>
+          <button id="saveYes" class="primary" type="button" data-i18n="barSaveBtn">Zapisz</button>
+        </div>
+      </div>
+      <section class="site">
+        <div class="site-info">
+          <span class="site-dot" id="siteDot"></span>
+          <div class="site-text">
+            <b id="siteHost">—</b>
+            <span id="siteCount"></span>
+          </div>
+        </div>
+        <div class="site-actions">
+          <button id="addBtn" class="primary" type="button" data-i18n="add">Dodaj</button>
+          <button id="newFolderBtn" class="ghost" type="button" data-i18n-title="newFolder" title="Nowy folder">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2Z"/><path d="M12 10v6M9 13h6"/></svg>
+          </button>
+          <button id="quickAdd" class="ghost" type="button" data-i18n-title="quickAddTitle" title="Szybkie dodawanie">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8Z"/></svg>
+          </button>
+        </div>
+      </section>
+
+      <div class="toolbar">
+        <div class="search">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+          <input id="search" type="search" data-i18n-ph="searchPh" placeholder="Szukaj haseł…" autocomplete="off" />
+        </div>
+      </div>
+
+      <div class="filters">
+        <select id="sort" class="select" data-i18n-title="sort">
+          <option value="name" data-i18n="sortName">Nazwa A–Z</option>
+          <option value="date" data-i18n="sortNewest">Najnowsze</option>
+          <option value="host" data-i18n="sortSite">Strona A–Z</option>
+        </select>
+        <button id="onlyThis" class="chip" type="button" aria-pressed="false" data-i18n="thisSite">Ta strona</button>
+        <button id="selectBtn" class="chip" type="button" aria-pressed="false" data-i18n="selectBtn">Zaznacz</button>
+      </div>
+
+      <main id="list" class="list" aria-live="polite"></main>
+
+      <div id="bulkBar" class="bulk" hidden>
+        <span id="bulkCount"></span>
+        <button id="bulkFolder" class="line-btn" type="button" data-i18n="toFolder">Do folderu</button>
+        <button id="bulkExport" class="line-btn" type="button" data-i18n="export">Eksport</button>
+        <button id="bulkCancel" class="line-btn" type="button" data-i18n="cancel">Anuluj</button>
+        <button id="bulkDelete" class="line-btn danger" type="button" data-i18n="delete">Usuń</button>
+      </div>
+    </div>
+
+    <footer class="foot" id="foot">
+      <span class="count" id="total"></span>
+      <span class="grow"></span>
+      <span class="lock-flag" data-i18n="encrypted">🔒 Zaszyfrowane</span>
+    </footer>
+
+    <section id="setupScreen" class="screen" hidden>
+      <div class="flag-corner">
+        <button class="flag" data-lang="en" type="button" title="English"><svg viewBox="0 0 24 16" aria-hidden="true"><rect width="24" height="16" fill="#fff"/><g fill="#b22234"><rect y="0" width="24" height="1.231"/><rect y="2.462" width="24" height="1.231"/><rect y="4.923" width="24" height="1.231"/><rect y="7.385" width="24" height="1.231"/><rect y="9.846" width="24" height="1.231"/><rect y="12.308" width="24" height="1.231"/><rect y="14.769" width="24" height="1.231"/></g><rect width="9.6" height="8.615" fill="#3c3b6e"/><g fill="#fff"><circle cx="1.7" cy="1.6" r="0.5"/><circle cx="3.9" cy="1.6" r="0.5"/><circle cx="6.1" cy="1.6" r="0.5"/><circle cx="8.3" cy="1.6" r="0.5"/><circle cx="2.8" cy="3.4" r="0.5"/><circle cx="5" cy="3.4" r="0.5"/><circle cx="7.2" cy="3.4" r="0.5"/><circle cx="1.7" cy="5.2" r="0.5"/><circle cx="3.9" cy="5.2" r="0.5"/><circle cx="6.1" cy="5.2" r="0.5"/><circle cx="8.3" cy="5.2" r="0.5"/><circle cx="2.8" cy="7" r="0.5"/><circle cx="5" cy="7" r="0.5"/><circle cx="7.2" cy="7" r="0.5"/></g></svg></button>
+        <button class="flag" data-lang="pl" type="button" title="Polski"><svg viewBox="0 0 24 16" aria-hidden="true"><rect width="24" height="8" fill="#fff"/><rect y="8" width="24" height="8" fill="#dc143c"/></svg></button>
+        <button class="flag" data-lang="de" type="button" title="Deutsch"><svg viewBox="0 0 24 16" aria-hidden="true"><rect width="24" height="5.34" fill="#000"/><rect y="5.34" width="24" height="5.33" fill="#dd0000"/><rect y="10.67" width="24" height="5.33" fill="#ffce00"/></svg></button>
+        <button class="flag" data-lang="ru" type="button" title="Русский"><svg viewBox="0 0 24 16" aria-hidden="true"><rect width="24" height="5.34" fill="#fff"/><rect y="5.34" width="24" height="5.33" fill="#0039a6"/><rect y="10.67" width="24" height="5.33" fill="#d52b1e"/></svg></button>
+      </div>
+      <div class="screen-box setup-box">
+        <div class="lock-ico" id="setupIco" aria-hidden="true">
+          <svg class="lock-svg" viewBox="0 0 64 64" width="56" height="56">
+            <path class="lock-shackle" d="M20 30v-8a12 12 0 0 1 24 0v8" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" />
+            <rect class="lock-body" x="14" y="30" width="36" height="26" rx="6" fill="currentColor" />
+            <circle class="lock-hole" cx="32" cy="41" r="3.4" />
+            <rect class="lock-hole" x="30.4" y="42.5" width="3.2" height="7" rx="1.6" />
+          </svg>
+        </div>
+        <h2 data-i18n="setupTitle">Utwórz hasło główne</h2>
+        <p data-i18n="setupDesc">Jedyne hasło, które musisz pamiętać. Nie da się go odzyskać.</p>
+        <input id="setupPw1" type="password" class="field" data-i18n-ph="masterPh" placeholder="Hasło główne" autocomplete="new-password" />
+        <div class="meter"><div id="setupMeter"></div></div>
+        <small id="setupMsg" class="pw-msg"></small>
+        <input id="setupPw2" type="password" class="field" data-i18n-ph="pwRepeat" placeholder="Powtórz hasło" autocomplete="new-password" />
+        <p id="setupWarn" class="warn" hidden></p>
+        <button id="setupBtn" class="primary wide" type="button" data-i18n="createVault">Utwórz sejf</button>
+
+        <div class="gen-card">
+          <div class="gen-card-head">
+            <b data-i18n="genTitle">Generator hasła</b>
+            <span id="setupCopied" class="copied" hidden data-i18n="copied">✓ Skopiowano!</span>
+          </div>
+          <div class="pw-row">
+            <input id="setupGen" class="field" readonly />
+            <button id="setupGenNew" class="ghost" type="button" data-i18n-title="genNew" title="Losuj">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 2v6h-6"/><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M3 22v-6h6"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/></svg>
+            </button>
+            <button id="setupGenCopy" class="ghost" type="button" data-i18n-title="copy" title="Kopiuj">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            </button>
+          </div>
+          <button id="setupGenUse" class="line-btn" type="button" data-i18n="genUse">Użyj jako hasło główne</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="lockScreen" class="screen" hidden>
+      <div class="screen-box">
+        <div class="lock-ico" id="lockIco" aria-hidden="true">
+          <svg class="lock-svg" viewBox="0 0 64 64" width="60" height="60">
+            <path class="lock-shackle" d="M20 30v-8a12 12 0 0 1 24 0v8" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" />
+            <rect class="lock-body" x="14" y="30" width="36" height="26" rx="6" fill="currentColor" />
+            <circle class="lock-hole" cx="32" cy="41" r="3.4" />
+            <rect class="lock-hole" x="30.4" y="42.5" width="3.2" height="7" rx="1.6" />
+          </svg>
+        </div>
+        <h2 data-i18n="locked">Zablokowany</h2>
+        <p data-i18n="lockedDesc">Podaj hasło główne, aby otworzyć sejf.</p>
+        <input id="unlockPw" type="password" class="field" data-i18n-ph="masterPh" placeholder="Hasło główne" autocomplete="current-password" />
+        <button id="unlockBtn" class="primary wide" type="button" data-i18n="unlock">Odblokuj</button>
+        <small id="unlockInfo" class="hint"></small>
+      </div>
+      <button id="resetBtn" class="reset-btn" type="button" hidden>
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg>
+        <span data-i18n="resetAll">Zresetuj wszystkie hasła</span>
+      </button>
+    </section>
+
+    <section id="editScreen" class="screen" hidden>
+      <div class="screen-head">
+        <button id="editBack" class="back" type="button">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+          <span data-i18n="back">Wróć</span>
+        </button>
+        <b id="editTitle"></b>
+      </div>
+      <div class="screen-body">
+        <label class="f-label" for="fTitle" data-i18n="fName">Nazwa</label>
+        <input id="fTitle" class="field" maxlength="200" autocomplete="off" />
+        <label class="f-label" for="fUrl" data-i18n="fUrl">Adres strony</label>
+        <input id="fUrl" class="field" maxlength="500" autocomplete="off" placeholder="https://…" />
+        <label class="f-label" for="fUser" data-i18n="fUser">Login / e-mail</label>
+        <input id="fUser" class="field" maxlength="300" autocomplete="off" />
+        <label class="f-label" for="fPass" data-i18n="fPass">Hasło</label>
+        <div class="pw-row">
+          <input id="fPass" type="password" class="field" autocomplete="new-password" />
+          <button id="fShow" class="ghost" type="button" data-i18n-title="showPw" title="Pokaż">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+          <button id="fCopy" class="ghost" type="button" data-i18n-title="copy" title="Kopiuj">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          </button>
+          <button id="fGen" class="ghost" type="button" data-i18n-title="genTitle" title="Generator">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8Z"/></svg>
+          </button>
+        </div>
+        <div class="meter"><div id="editMeter"></div></div>
+        <small id="editMsg" class="pw-msg"></small>
+        <small id="pwAge" class="pw-age" hidden></small>
+        <div id="histBox" class="hist" hidden>
+          <button id="histToggle" class="hist-toggle" type="button"><span id="histSum"></span></button>
+          <div id="histList" class="hist-list" hidden></div>
+        </div>
+        <div id="genBox" class="gen" hidden>
+          <div class="gen-row">
+            <span data-i18n="length">Długość</span>
+            <input id="gLen" type="range" min="6" max="64" value="24" />
+            <b id="gLenV">24</b>
+          </div>
+          <div class="gen-row">
+            <button id="gUpper" class="chip" type="button" aria-pressed="true">A–Z</button>
+            <button id="gDigits" class="chip" type="button" aria-pressed="true">0–9</button>
+            <button id="gSymbols" class="chip" type="button" aria-pressed="true">!@#</button>
+            <span class="grow"></span>
+            <button id="gRun" class="line-btn" type="button" data-i18n="genNew">Losuj</button>
+          </div>
+        </div>
+        <label class="f-label" for="fTotp" data-i18n="fTotp">Kod 2FA (TOTP)</label>
+        <input id="fTotp" class="field" maxlength="500" autocomplete="off" spellcheck="false" data-i18n-ph="totpPh" />
+        <div id="totpLive" class="totp-live" hidden>
+          <b id="totpCode"></b>
+          <span class="totp-ring"><span id="totpBar"></span></span>
+          <span id="totpLeft"></span>
+          <span class="grow"></span>
+          <button id="totpCopy" class="ghost" type="button" data-i18n-title="copy" title="Kopiuj">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          </button>
+        </div>
+        <small id="totpErr" class="pw-msg s0" hidden data-i18n="totpBad">Nieprawidłowy klucz 2FA.</small>
+        <label class="f-label" for="fFolder" data-i18n="folder">Folder</label>
+        <input id="fFolder" class="field" maxlength="60" list="folderList" autocomplete="off" data-i18n-ph="noFolder" />
+        <datalist id="folderList"></datalist>
+        <label class="f-label" for="fNotes" data-i18n="fNotes">Notatki (szyfrowane)</label>
+        <textarea id="fNotes" class="field" rows="3" maxlength="5000"></textarea>
+        <div class="form-actions">
+          <button id="fDelete" class="line-btn danger" type="button" data-i18n="delete" hidden>Usuń</button>
+          <span class="grow"></span>
+          <button id="fSave" class="primary" type="button" data-i18n="save">Zapisz</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="settingsScreen" class="screen" hidden>
+      <div class="screen-head">
+        <button id="settingsBack" class="back" type="button">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+          <span data-i18n="back">Wróć</span>
+        </button>
+        <b data-i18n="settings">Ustawienia</b>
+      </div>
+      <div class="screen-body">
+        <div class="set-row">
+          <div class="set-text"><b data-i18n="langTitle">Język</b></div>
+          <div class="flags">
+            <button class="flag" data-lang="en" type="button" title="English"><svg viewBox="0 0 24 16" aria-hidden="true"><rect width="24" height="16" fill="#fff"/><g fill="#b22234"><rect y="0" width="24" height="1.231"/><rect y="2.462" width="24" height="1.231"/><rect y="4.923" width="24" height="1.231"/><rect y="7.385" width="24" height="1.231"/><rect y="9.846" width="24" height="1.231"/><rect y="12.308" width="24" height="1.231"/><rect y="14.769" width="24" height="1.231"/></g><rect width="9.6" height="8.615" fill="#3c3b6e"/><g fill="#fff"><circle cx="1.7" cy="1.6" r="0.5"/><circle cx="3.9" cy="1.6" r="0.5"/><circle cx="6.1" cy="1.6" r="0.5"/><circle cx="8.3" cy="1.6" r="0.5"/><circle cx="2.8" cy="3.4" r="0.5"/><circle cx="5" cy="3.4" r="0.5"/><circle cx="7.2" cy="3.4" r="0.5"/><circle cx="1.7" cy="5.2" r="0.5"/><circle cx="3.9" cy="5.2" r="0.5"/><circle cx="6.1" cy="5.2" r="0.5"/><circle cx="8.3" cy="5.2" r="0.5"/><circle cx="2.8" cy="7" r="0.5"/><circle cx="5" cy="7" r="0.5"/><circle cx="7.2" cy="7" r="0.5"/></g></svg></button>
+            <button class="flag" data-lang="pl" type="button" title="Polski"><svg viewBox="0 0 24 16" aria-hidden="true"><rect width="24" height="8" fill="#fff"/><rect y="8" width="24" height="8" fill="#dc143c"/></svg></button>
+            <button class="flag" data-lang="de" type="button" title="Deutsch"><svg viewBox="0 0 24 16" aria-hidden="true"><rect width="24" height="5.34" fill="#000"/><rect y="5.34" width="24" height="5.33" fill="#dd0000"/><rect y="10.67" width="24" height="5.33" fill="#ffce00"/></svg></button>
+            <button class="flag" data-lang="ru" type="button" title="Русский"><svg viewBox="0 0 24 16" aria-hidden="true"><rect width="24" height="5.34" fill="#fff"/><rect y="5.34" width="24" height="5.33" fill="#0039a6"/><rect y="10.67" width="24" height="5.33" fill="#d52b1e"/></svg></button>
+          </div>
+        </div>
+
+        <div class="set-sep"></div>
+
+        <div class="set-row">
+          <div class="set-text"><b data-i18n="autolockTitle">Auto-blokada</b><span data-i18n="autolockDesc">Zablokuj sejf po bezczynności.</span></div>
+          <select id="sAutolock" class="select set-select">
+            <option value="0" data-i18n="lockOnClose">Po zamknięciu okienka</option>
+            <option value="15">15 s</option>
+            <option value="30">30 s</option>
+            <option value="60">1 min</option>
+            <option value="300">5 min</option>
+            <option value="900">15 min</option>
+            <option value="1800">30 min</option>
+            <option value="3600">1 h</option>
+            <option value="14400">4 h</option>
+            <option value="-1" data-i18n="lockOnRestart">Po restarcie przeglądarki</option>
+          </select>
+        </div>
+        <div class="set-row">
+          <div class="set-text"><b data-i18n="lockSysTitle">Blokuj z komputerem</b><span data-i18n="lockSysDesc">Zablokuj sejf, gdy zablokujesz ekran komputera.</span></div>
+          <button id="sLockSys" class="chip" type="button" aria-pressed="true"></button>
+        </div>
+        <div class="set-row">
+          <div class="set-text"><b data-i18n="groupTitle">Folder dla każdej strony</b><span data-i18n="groupDesc">Każda strona dostaje własny folder z jej adresem.</span></div>
+          <button id="sGroup" class="chip" type="button" aria-pressed="true"></button>
+        </div>
+        <div class="set-row">
+          <div class="set-text"><b data-i18n="rowTitleTitle">Pogrubiony napis</b><span data-i18n="rowTitleDesc">Co pokazać wyraźnie na liście haseł.</span></div>
+          <select id="sRowTitle" class="select set-select">
+            <option value="login" data-i18n="rowLogin">Login</option>
+            <option value="site" data-i18n="rowSite">Strona</option>
+          </select>
+        </div>
+        <div class="set-row">
+          <div class="set-text"><b data-i18n="clipTitle">Czyszczenie schowka</b><span data-i18n="clipDesc">Skopiowane hasło znika ze schowka.</span></div>
+          <select id="sClip" class="select set-select">
+            <option value="5">5 s</option>
+            <option value="10">10 s</option>
+            <option value="20">20 s</option>
+            <option value="45">45 s</option>
+            <option value="60">1 min</option>
+            <option value="0" data-i18n="never">Nigdy</option>
+          </select>
+        </div>
+
+        <div class="set-sep"></div>
+
+        <div class="set-row">
+          <div class="set-text"><b data-i18n="offerTitle">Proponuj zapisywanie haseł</b><span data-i18n="offerDesc">Po zalogowaniu na stronie zapyta, czy zapisać hasło. Wymaga dostępu do stron.</span></div>
+          <button id="sOffer" class="chip" type="button" aria-pressed="false"></button>
+        </div>
+        <div class="set-row">
+          <div class="set-text"><b data-i18n="shortcutTitle">Skrót klawiszowy</b><span id="shortcutDesc"></span></div>
+          <button id="shortcutBtn" class="line-btn" type="button" data-i18n="change">Zmień</button>
+        </div>
+
+        <div class="set-sep"></div>
+
+        <div class="set-col">
+          <div class="set-text spaced"><b data-i18n="changePw">Zmień hasło główne</b><span data-i18n="changePwDesc">Cały sejf zostanie zaszyfrowany od nowa.</span></div>
+          <input id="cpOld" type="password" class="field" data-i18n-ph="pwCurrent" placeholder="Obecne hasło" autocomplete="current-password" />
+          <input id="cpNew1" type="password" class="field" data-i18n-ph="pwNew" placeholder="Nowe hasło" autocomplete="new-password" />
+          <div class="meter"><div id="cpMeter"></div></div>
+          <small id="cpMsg" class="pw-msg"></small>
+          <input id="cpNew2" type="password" class="field" data-i18n-ph="pwRepeat" placeholder="Powtórz hasło" autocomplete="new-password" />
+          <p id="cpWarn" class="warn" hidden></p>
+          <button id="cpBtn" class="primary wide" type="button" data-i18n="changePwBtn">Zmień hasło</button>
+        </div>
+
+        <div class="set-sep"></div>
+
+        <div class="set-row">
+          <div class="set-text"><b data-i18n="backupTitle">Kopia zapasowa</b><span data-i18n="backupDesc">Eksport jest zaszyfrowany. Import: kopia sejfu, Chrome, Edge, Firefox, Bitwarden (CSV/JSON).</span></div>
+          <div class="set-btns">
+            <button id="exportBtn" class="line-btn" type="button" data-i18n="export">Eksport</button>
+            <label class="line-btn" for="importFile" data-i18n="import">Import</label>
+            <input id="importFile" type="file" accept=".json,.csv,application/json,text/csv" hidden />
+          </div>
+        </div>
+
+        <div class="set-sep"></div>
+
+        <div class="set-row">
+          <div class="set-text"><b data-i18n="wipeTitle">Usuń cały sejf</b><span data-i18n="wipeDesc">Kasuje wszystkie zapisane hasła z rozszerzenia.</span></div>
+          <button id="wipeBtn" class="line-btn danger" type="button" data-i18n="delete">Usuń</button>
+        </div>
+
+        <div class="set-sep"></div>
+
+        <a class="about" href="https://github.com/OycheDev" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 1.5a10.5 10.5 0 0 0-3.32 20.47c.52.1.71-.23.71-.5v-1.76c-2.92.64-3.54-1.4-3.54-1.4-.48-1.22-1.17-1.55-1.17-1.55-.95-.65.08-.64.08-.64 1.06.08 1.61 1.09 1.61 1.09.94 1.6 2.46 1.14 3.06.87.1-.68.37-1.14.67-1.4-2.33-.27-4.78-1.17-4.78-5.18 0-1.15.41-2.08 1.08-2.81-.11-.27-.47-1.34.1-2.79 0 0 .88-.28 2.88 1.07a10 10 0 0 1 5.24 0c2-1.35 2.88-1.07 2.88-1.07.57 1.45.21 2.52.1 2.79.67.73 1.08 1.66 1.08 2.81 0 4.02-2.46 4.9-4.8 5.16.38.33.71.97.71 1.96v2.9c0 .28.19.61.72.5A10.5 10.5 0 0 0 12 1.5Z"/></svg>
+          <span data-i18n="github">OycheDev na GitHubie</span>
+        </a>
+      </div>
+    </section>
+
+    <section id="reportScreen" class="screen" hidden>
+      <div class="screen-head">
+        <button id="reportBack" class="back" type="button">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+          <span data-i18n="back">Wróć</span>
+        </button>
+        <b data-i18n="reportTitle">Raport bezpieczeństwa</b>
+      </div>
+      <div class="screen-body">
+        <div class="score">
+          <div class="score-ring"><b id="scoreNum">–</b></div>
+          <div class="score-text"><b id="scoreLabel"></b><span id="scoreDesc"></span></div>
+        </div>
+        <div class="tiles">
+          <button class="tile" type="button" data-filter="weak"><b id="nWeak">0</b><span data-i18n="rWeak">Słabe</span></button>
+          <button class="tile" type="button" data-filter="common"><b id="nCommon">0</b><span data-i18n="rCommon">Popularne</span></button>
+          <button class="tile" type="button" data-filter="reused"><b id="nReused">0</b><span data-i18n="rReused">Powtórzone</span></button>
+          <button class="tile" type="button" data-filter="old"><b id="nOld">0</b><span data-i18n="rOld">Stare</span></button>
+        </div>
+        <div id="reportList" class="report-list"></div>
+      </div>
+    </section>
+
+    <div id="menu" class="menu" hidden></div>
+
+    <div id="grip" class="grip" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15 15 21M21 9 9 21M21 3 3 21" /></svg>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+    <script src="i18n.js"></script>
+    <script src="common.js"></script>
+    <script src="domain.js"></script>
+    <script src="crypto.js"></script>
+    <script src="totp.js"></script>
+    <script src="importers.js"></script>
+    <script src="vault.js"></script>
+    <script src="fill.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>
